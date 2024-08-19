@@ -10,16 +10,16 @@ To securely authenticate into Salesforce using OAuth tokens, you can generate an
    - Open your terminal or command prompt.
    - Use the Salesforce CLI to log in to your Salesforce org by running the following command:
      ```bash
-     sfdx auth:web:login -d -a MyAlias
+     sf org login web --alias <your-org-alias> # replace `<your-org-alias>` with any value you desire eg "MyDevhub".
      ```
    - This command will open a browser window where you can log in to Salesforce. After logging in, your org will be authenticated with the Salesforce CLI.
 
 2. **Generate the Auth URL:**
    - After logging in, generate the `sfdxAuthUrl` by running:
+     ()
      ```bash
-     sfdx force:org:display -u MyAlias --verbose
+     sf org display -o <your-org-alias> --verbose # replace `<your-org-alias>` with the same alias you used in the previous step.
      ```
-   - Replace `MyAlias` with the alias you used when logging in.
    - The command will display the details of the authenticated org, including the `sfdxAuthUrl`.
 
 3. **Copy the Auth URL:**
