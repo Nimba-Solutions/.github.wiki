@@ -1,5 +1,3 @@
-# Understanding Minimum Viable Products (MVPs)
-
 ## Introduction
 
 This document aims to clarify the concept of a Minimum Viable Product (MVP) and align project expectations. It's crucial to understand what an MVP represents in the development process and how it contributes to the overall success of a product.
