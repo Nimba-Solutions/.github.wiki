@@ -1,3 +1,4 @@
+<link rel="stylesheet" type="text/css" href="path_to_your_css_file.css">
 # Acceptance Criteria
 
 <div id="ac-content"></div>
