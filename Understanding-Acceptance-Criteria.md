@@ -1,8 +1,8 @@
-<link rel="stylesheet" type="text/css" href="path_to_your_css_file.css">
+<link rel="stylesheet" type="text/css" href="https://github.com/Nimba-Solutions/.github/raw/main/public/ac-styles.css">
 
 # Acceptance Criteria
 
-<script src="path_to_your_javascript_file.js"></script>
+<script src="https://github.com/Nimba-Solutions/.github/raw/main/public/ac-script.js"></script>
 
 ## User Registration
 
