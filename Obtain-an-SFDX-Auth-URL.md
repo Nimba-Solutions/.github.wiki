@@ -1,7 +1,5 @@
 ---
 
-## How to Obtain an `sfdxAuthUrl`
-
 To securely authenticate into Salesforce using OAuth tokens, you can generate an `sfdxAuthUrl`. This is especially useful for CI/CD pipelines and other automated environments.
 
 ### Steps to Obtain `sfdxAuthUrl`
