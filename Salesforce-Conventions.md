@@ -10,6 +10,8 @@
 - Use PascalCase for custom objects and fields
   - Avoid using underscores
 - Use singular nouns for object names
+- Avoid modifying standard picklists
+- Avoid changing field Data Types (generally better to _introduce a new field_ and _deprecate the old one_ as opposed to changing its type)
 - Avoid "Is" or "Has" prefix for checkbox field Labels (API Names - OK)
 - For date fields, use suffix "Date" (e.g., "CreationDate")
 - For datetime fields, use suffix "DateTime" (e.g., "LastModifiedDateTime")
@@ -62,7 +64,7 @@
 ## Flows
 - Use PascalCase for flow names
 - Do not include redundant information in the Flow Name and Label
-- Use descriptive action words (e.g., "CreateNewAccount", "UpdateOpportunityStage")
+- Use descriptive action words (e.g., `CreateNewAccount`, `UpdateOpportunityStage`)
 - Each flow should be as small as reasonably possible. 
   - Prioritize the creation of reusable sub-flows to prevent "spaghetti" flows.
 - Flow variables should reflect their purpose and optimize for readability both within the flow editor AND in the flow debug logs. (Dedicated document forthcoming)
@@ -83,19 +85,18 @@
 
 ## Page Layouts
 - Use PascalCase for page layout names
-- Include the object name and any specific use case (e.g., "AccountSalesLayout", "ContactSupportLayout")
+- Include the object name and any specific use case (e.g., `AccountSalesLayout`, `ContactSupportLayout`)
 
 ## Flexipages
 - Use PascalCase for Flexipage names
-- Include the purpose or app name (e.g., "AccountDetailPage", "SalesConsoleHomePage")
+- Include the purpose or app name (e.g., `AccountDetailPage`, `SalesConsoleHomePage`)
 
 ## Custom Metadata Types
 - Use PascalCase for custom metadata type names
-- Suffix with "Setting" or "Config" (e.g., "EmailServiceSetting", "IntegrationConfig")
+- Suffix with `Setting` or `Config` (e.g., `EmailServiceSetting`, `IntegrationConfig`)
 
 ## Custom Settings
-- Use PascalCase for custom setting names
-- Suffix with "Setting" (e.g., "GlobalApplicationSetting")
+- Avoid using these.
 
 ## Custom Permissions
 - Use PascalCase for custom permission names
