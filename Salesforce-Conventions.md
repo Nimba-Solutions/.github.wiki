@@ -8,7 +8,7 @@
 
 ## Objects & Fields
 - Use PascalCase for custom objects and fields
-  - Avoid using underscores (David's personal preference)
+  - Avoid using underscores
 - Use singular nouns for object names
 - Avoid "Is" or "Has" prefix for checkbox field Labels (API Names - OK)
 - For date fields, use suffix "Date" (e.g., "CreationDate")
@@ -34,13 +34,13 @@
   - AccountController (With `@AuraEnabled` methods)
   - AccountService
   - AccountRepository (Handles all CRUD operations)
-  - Data Transfer Object Classes [Optional - I am a fan]
+  - Data Transfer Object classes
     - AccountCreateDTO
     - AccountUpdateDTO
 
 ## Validation Rules
 - Use all-caps snake-case for Validation Rule names (e.g., `PREVENT_UPDATE_STATUS_CLOSED`)
-- Start with a verb describing the restriction (e.g., `PREVENT_DUPLICATE_NAME`, `PREVENT_NULL_LASTNAME`)
+- Start with a verb describing the restriction (e.g., `PREVENT_DUPLICATE_NAME`, `PREVENT_NULL_LASTNAME`, `REQUIRE_ROLE_ADMIN`)
 
 ## Reports & Dashboards
 - Use underscore (_) instead of spaces in report and dashboard names
