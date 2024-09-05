@@ -40,7 +40,10 @@
 
 ## Validation Rules
 - Use all-caps snake-case for Validation Rule names (e.g., `PREVENT_UPDATE_STATUS_CLOSED`)
-- Start with a verb describing the restriction (e.g., `PREVENT_DUPLICATE_NAME`, `PREVENT_NULL_LASTNAME`, `REQUIRE_ROLE_ADMIN`)
+- Start with a verb describing the restriction:
+  - `PREVENT_DUPLICATE_NAME`
+  - `PREVENT_NULL_LASTNAME`
+  - `REQUIRE_ROLE_ADMIN`
 
 ## Reports & Dashboards
 - Use underscore (_) instead of spaces in report and dashboard names
