@@ -3,7 +3,7 @@
 - Use clear, descriptive names that convey purpose *not* type:
   - :white_check_mark: `getAccounts`
   - :x: `varContact`
-  - :x: `varAccount`
+  - :x: `numAmount`
 - Avoid abbreviations
 - Labels & API Names should generally match
 - Keep names under 40 characters when possible
