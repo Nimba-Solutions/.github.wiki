@@ -57,6 +57,7 @@
 - Use kebab-case for component names (e.g., "my-component")
 - Use camelCase for properties and methods
 - Suffix service components with "Service" (e.g., "dataService")
+- Follow DRY & SOLID principles
 
 ## Flows
 - Use PascalCase for flow names
