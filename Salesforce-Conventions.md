@@ -1,6 +1,9 @@
 ## General Principles
 - Never apply arbitrary prefixes (If necessary, we will adopt Package Namespaces)
-- Use clear, descriptive names that convey purpose *not* type (eg `getAccounts`  :white_check_mark: / `varAccount` :x: / `numAmount` :x: )
+- Use clear, descriptive names that convey purpose *not* type:
+  - :white_check_mark: `getAccounts`
+  - :x: `varContact`
+  - :x: `varAccount`
 - Avoid abbreviations
 - Labels & API Names should generally match
 - Keep names under 40 characters when possible
