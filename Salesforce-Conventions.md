@@ -90,10 +90,12 @@
 
 ## Page Layouts
 - Use PascalCase for page layout names
+- Avoid modifying Standard Page Layouts
 - Include the object name and any specific use case (e.g., `AccountSalesLayout`, `ContactSupportLayout`)
 
 ## Flexipages
 - Use PascalCase for Flexipage names
+- Avoid modifying Standard Flexipages
 - Include the purpose or app name (e.g., `AccountDetailPage`, `SalesConsoleHomePage`)
 
 ## Custom Settings
