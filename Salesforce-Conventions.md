@@ -44,7 +44,7 @@
     - AccountUpdateDTO
 
 ## Validation Rules
-- Use all-caps snake-case for Validation Rule names (e.g., `PREVENT_UPDATE_STATUS_CLOSED`)
+- Use all-caps snake-case for Validation Rule names (e.g., `REQUIRE_CONTACT_METHOD`)
 - Start with a verb describing the restriction:
   - `PREVENT_DUPLICATE_NAME`
   - `PREVENT_NULL_LASTNAME`
