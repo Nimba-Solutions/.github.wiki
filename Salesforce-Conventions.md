@@ -1,5 +1,5 @@
 ## General Principles
-- Never apply arbitrary prefixes (If necessary, we will adopt Package Namespaces)
+- Never apply arbitrary prefixes (If necessary, adopt Package Namespaces)
 - Use clear, descriptive names that convey purpose *not* type:
   - :white_check_mark: `getAccounts`
   - :x: `varContact`
