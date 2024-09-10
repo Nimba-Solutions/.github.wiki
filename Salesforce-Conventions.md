@@ -96,13 +96,13 @@
 - Use PascalCase for Flexipage names
 - Include the purpose or app name (e.g., `AccountDetailPage`, `SalesConsoleHomePage`)
 
-## Custom Metadata Types
-- Use PascalCase for custom metadata type names
-- Suffix with `Setting` or `Config` (e.g., `EmailServiceSetting`, `IntegrationConfig`)
-
 ## Custom Settings
 - Avoid using these. They are not CICD-friendly.
 - Instead, rely on Custom Metadata Types and/or Custom Permissions where applicable
+
+## Custom Metadata Types
+- Use PascalCase for custom metadata type names
+- Suffix with `Setting` or `Config` (e.g., `EmailServiceSetting`, `IntegrationConfig`)
 
 ## Custom Permissions
 - Use PascalCase for custom permission names
