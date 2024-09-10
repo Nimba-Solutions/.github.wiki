@@ -67,9 +67,11 @@
 ## Flows
 - Use PascalCase for flow names
 - Do not include redundant information in the Flow Name and Label
-- Use descriptive action words (e.g., `CreateNewAccount`, `UpdateOpportunityStage`)
-- Each flow should be as small as reasonably possible. 
-  - Prioritize the creation of reusable sub-flows to prevent "spaghetti" flows.
+- A single flow should be roughly analogous to a single Apex Method:
+  - Name follows typical verb-noun conventions: (e.g., `CreateNewAccount`, `UpdateOpportunityStage`, `GetOpportunityProducts`)
+  - Single-Responsibility
+  - Reusable
+  - Self-contained
 - Flow variables should reflect their purpose and optimize for readability both within the flow editor AND in the flow debug logs. (Dedicated document forthcoming)
   - Record Variable (Single): `Account`
   - Record Variable (Collection): `Accounts`
@@ -99,7 +101,8 @@
 - Suffix with `Setting` or `Config` (e.g., `EmailServiceSetting`, `IntegrationConfig`)
 
 ## Custom Settings
-- Avoid using these.
+- Avoid using these. They are not CICD-friendly.
+- Instead, rely on Custom Metadata Types and/or Custom Permissions where applicable
 
 ## Custom Permissions
 - Use PascalCase for custom permission names
