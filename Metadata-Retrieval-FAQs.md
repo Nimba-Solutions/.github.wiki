@@ -9,9 +9,9 @@
     1. NOTE: if something in `./force-app` _depends on metadata_ that doesn’t belong in `./force-app` you can put it into one of the following folders:
         1. `./unpackaged/pre` (if it needs to be deployed _before_ `./force-app`)
         2. `./unpackaged/post` (if it needs to be deployed _after_ `./force-app`)
-        3. `./unpackage/config/dev` (if it is only necessary for "dev" orgs)
-        4. `./unpackage/config/qa` (if it is only necessary for "qa" orgs)
-        5. `./unpackage/config/uat` (if it is only necessary for "uat" orgs)
+        3. `./unpackaged/config/dev` (if it is only necessary for "dev" orgs)
+        4. `./unpackaged/config/qa` (if it is only necessary for "qa" orgs)
+        5. `./unpackaged/config/uat` (if it is only necessary for "uat" orgs)
     2. NOTE: if you need to retrieve something that is covered by neither unlocked packages nor the Metadata API, we need to redesign the solution or get really funky with it and build a robot script (strongly prefer to avoid the latter).
 3. And finally, don't ever touch profiles. 
     1. They ****ing suck. 
