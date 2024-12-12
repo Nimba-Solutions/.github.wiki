@@ -12,10 +12,4 @@
         3. `./unpackaged/config/dev` (if it is only necessary for "dev" orgs)
         4. `./unpackaged/config/qa` (if it is only necessary for "qa" orgs)
         5. `./unpackaged/config/uat` (if it is only necessary for "uat" orgs)
-    2. NOTE: if you need to retrieve something that is covered by neither unlocked packages nor the Metadata API, we need to redesign the solution or get really funky with it and build a robot script (strongly prefer to avoid the latter).
-3. And finally, don't ever touch profiles. 
-    1. They ****ing suck. 
-    2. They will **** everything up every time. 
-    3. If you HAVE to use profiles, either redesign the solution or manually strip all unnecessary xml tags from the profile before submitting your PR.
-
-Exceptions apply to all of the above but we should handle each exception on a case by case basis.
+3. If you need to retrieve something that is covered by neither unlocked packages nor the Metadata API, we need to redesign the solution or get really funky with it and build a robot script (strongly prefer to avoid the latter).
