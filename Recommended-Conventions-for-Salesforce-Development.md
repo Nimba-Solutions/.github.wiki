@@ -72,7 +72,7 @@ Below are specific conventions for various field types:
 | Legacy System IDs | Legacy LCS ID | LegacyLcsId__c | Use Id suffix |
 
 
-# Apex and Flow Naming Conventions
+# Apex
 
 ## Class Naming
 
@@ -166,6 +166,34 @@ Use these prefixes:
 - Use UPPER_SNAKE_CASE
 - Example: `MAX_ATTEMPTS`
 
+## Flows
+- Use PascalCase for flow names
+- Avoid including redundant information in the Flow Name and Label. All of the following details are natively tracked by Salesforce and are therefore considered redundant:
+  - Active
+  - Api Version
+  - Environments
+  - Flow Namespace
+  - Created By
+  - Package Name
+  - Package State
+  - Process Type
+  - Source Template
+  - Template
+  - Trigger
+- A single flow should be roughly analogous - in terms of its "Cognitive Complexity" - to a single Apex Method:
+  - Name follows typical verb-noun conventions: (e.g., `CreateNewAccount`, `UpdateOpportunityStage`, `GetOpportunityProducts`)
+  - Single-Responsibility
+  - Reusable
+  - Self-contained
+- Avoid using the default screen header in Screen Flows
+  - Instead, disable the header and insert a "display text" element with a user-friendly title
+  - Tip: For screen flows with many screens, consider creating a Text Template variable to avoid creating the title in every screen
+- Variable naming conventions:
+  - Input variables: prefix with `in_`
+  - Output variables: prefix with `out_`
+  - Collection variables: suffix with `_Collection`
+  - Loop variables: suffix with `_Current`
+
 ## Validation Rules
 - Use all-caps snake-case for Validation Rule names (e.g., `REQUIRE_CONTACT_METHOD`)
 - Start with a verb describing the restriction:
@@ -202,34 +230,6 @@ Use these prefixes:
   - Test: `myComponent.test.js`
 - Private methods/properties should start with underscore
 - Event handler methods should end with `Handler` (e.g., `clickHandler`)
-
-## Flows
-- Use PascalCase for flow names
-- Avoid including redundant information in the Flow Name and Label. All of the following details are natively tracked by Salesforce and are therefore considered redundant:
-  - Active
-  - Api Version
-  - Environments
-  - Flow Namespace
-  - Created By
-  - Package Name
-  - Package State
-  - Process Type
-  - Source Template
-  - Template
-  - Trigger
-- A single flow should be roughly analogous - in terms of its "Cognitive Complexity" - to a single Apex Method:
-  - Name follows typical verb-noun conventions: (e.g., `CreateNewAccount`, `UpdateOpportunityStage`, `GetOpportunityProducts`)
-  - Single-Responsibility
-  - Reusable
-  - Self-contained
-- Avoid using the default screen header in Screen Flows
-  - Instead, disable the header and insert a "display text" element with a user-friendly title
-  - Tip: For screen flows with many screens, consider creating a Text Template variable to avoid creating the title in every screen
-- Variable naming conventions:
-  - Input variables: prefix with `in_`
-  - Output variables: prefix with `out_`
-  - Collection variables: suffix with `_Collection`
-  - Loop variables: suffix with `_Current`
 
 ## Page Layouts
 - Use PascalCase for page layout names
