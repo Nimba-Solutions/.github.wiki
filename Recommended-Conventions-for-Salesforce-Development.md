@@ -1,7 +1,7 @@
 ## General Principles
 - Regularly refer to the [Salesforce Metadata Coverage Report](https://developer.salesforce.com/docs/metadata-coverage) and:
   - Avoid leveraging metadata types which are unsupported by `Unlocked Packaging`
-  - _Never_ leverage metadata types which are unsupported by `Metadata API`
+  - Avoid modifying Standard or Managed Metadata Types
 
 ### Commit Message Formatting
 - Begin with a capital letter
