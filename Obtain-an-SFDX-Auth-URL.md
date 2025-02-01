@@ -1,8 +1,15 @@
-To securely authenticate into Salesforce using OAuth tokens, you can generate an `sfdxAuthUrl`. This is especially useful for CI/CD pipelines and other automated environments.
+GitHub securely authenticates to Salesforce using OAuth tokens. 
+
+These are typically stored under `Repository Settings > Secrets` as:
+- `DEV_HUB_AUTH_URL`  - enables the creation of scratch orgs during cicd execution
+- `BETA_ORG_AUTH_URL` - enables delivery to a sandbox org (usually your full-copy UAT environment)
+- `PROD_ORG_AUTH_URL` - enables delivery to a production org
+
+Should you ever need to update stored OAuth tokens or create additional secrets, you will need to generate an `sfdxAuthUrl` using the Salesforce/CLI.
 
 ### Steps to Obtain `sfdxAuthUrl`
 
-1. **Log in to Salesforce:**
+1. **Authenticate to Salesforce:**
    - Open your terminal or command prompt.
    - Use the Salesforce CLI to log in to your Salesforce org by running the following command:
      ```bash
@@ -12,7 +19,6 @@ To securely authenticate into Salesforce using OAuth tokens, you can generate an
 
 2. **Generate the Auth URL:**
    - After logging in, generate the `sfdxAuthUrl` by running:
-     ()
      ```bash
      sf org display -o <your-org-alias> --verbose # replace `<your-org-alias>` with the same alias you used in the previous step.
      ```
@@ -25,12 +31,9 @@ To securely authenticate into Salesforce using OAuth tokens, you can generate an
      ```
 
 4. **Use the Auth URL:**
-   - You can use this `sfdxAuthUrl` in CI/CD pipelines or other environments where you need to authenticate programmatically.
+   - Paste this `sfdxAuthUrl` value into your desired Repository Secret.
+   - Save.
 
 ### Important Notes:
 - **Security**: Handle the `sfdxAuthUrl` securely, as it contains sensitive information that can provide access to your Salesforce org.
 - **Token Expiration**: Be aware that the refresh token included in the URL might have an expiration policy, depending on your Salesforce org settings.
-
----
-
-You can copy and paste this directly into your GitHub repository's Secrets.
