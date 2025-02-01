@@ -56,7 +56,10 @@ Well-crafted commit messages are essential for maintaining a clear project histo
 - Avoid changing field Data Types (generally better to _introduce a new field_ and _deprecate the old one_ as opposed to changing its type)
 - Junction object names should reflect their primary relationships (eg a junction object joining `Survey__c` and `Page__c` should be called `SurveyPage__c`)
 
-Use suffix to indicate field types if the type of field is not present in the field label. Where possible, include the data type in the field label.  This helps in easily identifying and understanding the field's purpose at a glance. Below are specific conventions for various field types:
+> [!TIP]  
+> Most field types don't need type indicators - the name should describe its purpose clearly. Only use suffixes when they add clarity or help distinguish between similar fields.
+
+Below are specific conventions for various field types:
 
 | Field Type | Example Field Label | Example API Name | Notes |
 |------------|-------------|----------------|--------|
@@ -67,8 +70,7 @@ Use suffix to indicate field types if the type of field is not present in the fi
 | Percent | Discount | DiscountPct__c | Use Pct only when "Percent" isn't clear in name |
 | Number | Sequence | SequenceNum__c | Use Num only when disambiguation needed |
 | Legacy System IDs | Legacy LCS ID | LegacyLcsId__c | Use Id suffix |
-> [!NOTE]  
-> Most field types don't need type indicators - the name should describe its purpose clearly. Only use suffixes when they add clarity or help distinguish between similar fields.
+
 
 # Apex and Flow Naming Conventions
 
