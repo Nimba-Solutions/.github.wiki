@@ -40,22 +40,7 @@ Well-crafted commit messages are essential for maintaining a clear project histo
 
 ***
 
-### Naming Conventions
-- Avoid arbitrary prefixes (If necessary, adopt Package Namespaces)
-- Use clear, descriptive names that convey _purpose_
-- Avoid abbreviations
-- Labels & API Names should generally match
-- Keep names under 40 characters when possible
-- Avoid special characters in Labels
-- Use camelCase for variables and methods
-  - :white_check_mark: `primaryContact`
-  - :white_check_mark: `isActive`
-  - :x: `primary_contact`
-  - :x: `IsActive`
-- Use PascalCase for custom objects and fields
-  - :white_check_mark: `CustomObject__c`
-  - :white_check_mark: `CustomField__c`
-
+# Naming Conventions
 
 ## Objects & Fields
 - Use PascalCase for custom objects and fields
