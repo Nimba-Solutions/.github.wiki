@@ -42,11 +42,7 @@ Well-crafted commit messages are essential for maintaining a clear project histo
 
 ### Naming Conventions
 - Avoid arbitrary prefixes (If necessary, adopt Package Namespaces)
-- Use clear, descriptive names that convey _purpose_ (not type):
-  - :white_check_mark: `amount`
-  - :white_check_mark: `opportunityLineItems`
-  - :x: `varContact`
-  - :x: `numAmount`
+- Use clear, descriptive names that convey _purpose_
 - Avoid abbreviations
 - Labels & API Names should generally match
 - Keep names under 40 characters when possible
