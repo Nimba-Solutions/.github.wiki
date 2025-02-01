@@ -52,32 +52,9 @@ Well-crafted commit messages are essential for maintaining a clear project histo
   - :white_check_mark: `isActive`
   - :x: `primary_contact`
   - :x: `IsActive`
-- Use PascalCase for class names and custom objects
-  - :white_check_mark: `AccountService`
+- Use PascalCase for custom objects and fields
   - :white_check_mark: `CustomObject__c`
-- Use meaningful plural/singular forms
-  - :white_check_mark: `List<Account> accounts`
-  - :white_check_mark: `Account primaryAccount`
-  - :x: `List<Account> account`
-  - :x: `Account accounts`
-  - :white_check_mark: `List<Contact> activeContacts`
-  - :x: `List<Contact> contact`
-- For booleans, use prefixes like:
-  - `is` - `isValid`, `isActive`
-  - `has` - `hasPermission`, `hasChildren`
-  - `should` - `shouldProcess`, `shouldUpdate`
-- For methods:
-  - Start with verbs: `getData`, `processRecord`, `validateInput`
-  - Use get/set for accessor methods
-  - Use compute/calculate for complex operations
-- For constants:
-  - Use UPPER_SNAKE_CASE
-  - :white_check_mark: `final Integer MAX_ATTEMPTS = 3`
-  - :white_check_mark: `static final String DEFAULT_STATUS = 'New'`
-- For test methods:
-  - Use descriptive names that explain the test scenario
-  - :white_check_mark: `testUpdateAccountWithValidData`
-  - :white_check_mark: `testThrowsExceptionWhenEmailInvalid`
+  - :white_check_mark: `CustomField__c`
 
 
 ## Objects & Fields
@@ -108,30 +85,95 @@ Use suffix to indicate field types if the type of field is not present in the fi
 > [!NOTE]  
 > Most field types don't need type indicators - the name should describe its purpose clearly. Only use suffixes when they add clarity or help distinguish between similar fields.
 
-## Apex
-- Use PascalCase for Apex classes
-- Apex classes should be nouns (eg `UserService`)
-- Use camelCase for variables and methods in Apex
-- Apex methods should be verbs (eg `getUserById`)
-- Suffix test classes with `Test`
-- Suffix trigger handlers with `TriggerHandler`
-- Suffix `Before` or `After` in trigger names to indicate execution order (eg `AccountTriggerBefore`)
-- Suffix `Util` for utility classes
-- Suffix scheduled jobs with `Schedule`
-- Suffix `Action` for classes with `@InvocableMethod` annotations (eg. `AccountMergeAction`)
-  - Always define human-friendly Labels and Descriptions (eg `Merge Accounts`, `This action attempts to automatically merge two account records`)
-- Avoid "I" prefix for interface names (e.g., `PayableInterface` should be used instead of `IPayable` )
-  - Preferably create Data Transfer Object classes instead of interfaces
-- Follow best practices for "Composable Architecture" (Example below. Dedicated document forthcoming)
-  - AccountRouter (With `@RestResource` methods)
-  - AccountController (With `@AuraEnabled` methods)
-  - AccountService
-  - AccountRepository (Handles all CRUD operations)
-  - Client classes [ Optional ]
-- Use `Exception` suffix for custom exception classes (e.g., `InvalidAccountException`)
-- Methods should start with verbs in present tense (e.g., `getUser`, not `gotUser`)
-- Constants should use UPPER_SNAKE_CASE (e.g., `MAX_ATTEMPTS`)
+# Apex and Flow Naming Conventions
+
+## Class Naming
+
+### General Class Rules
+- Use PascalCase for all class names
+- Classes should be nouns (e.g., `UserService`)
 - Avoid abbreviations unless universally understood (e.g., `Id`, `Http`)
+
+### Specific Class Types
+- **Test Classes**: Suffix with `Test`
+- **Trigger Handlers**: Suffix with `TriggerHandler`
+- **Triggers**: Suffix with `Before` or `After` to indicate execution order
+  - Example: `AccountTriggerBefore`
+- **Utility Classes**: Suffix with `Util`
+- **Scheduled Jobs**: Suffix with `Schedule`
+- **Invocable Classes**: Suffix with `Action`
+  - Example: `AccountMergeAction`
+  - Always include human-friendly Labels and Descriptions
+    - Label example: `Merge Accounts`
+    - Description example: `This action attempts to automatically merge two account records`
+- **Exception Classes**: Suffix with `Exception`
+  - Example: `InvalidAccountException`
+
+### Interface Naming
+- Avoid "I" prefix for interfaces
+  - ✅ Use: `PayableInterface`
+  - ❌ Avoid: `IPayable`
+
+### Composable Architecture Pattern
+```
+Account/
+├── AccountApi         # Contains @RestResource methods
+├── AccountController  # Controller layer
+├── AccountService     # Business logic layer
+├── AccountRepository  # CRUD operations
+└── Client/...         # Optional client classes in a folder
+```
+
+## Method Naming
+
+### General Method Rules
+- Use camelCase
+- Methods should be verbs
+- Example: `getUserById`
+
+### Common Method Prefixes
+- **Accessors**: Use `get`/`set`
+- **Complex Operations**: Use `compute`/`calculate`
+- **General Actions**: Start with verbs
+  - Examples: `getData`, `processRecord`, `validateInput`
+
+### Test Methods
+- Prefix with `test`
+- Use descriptive names explaining the scenario
+- ✅ Good Examples:
+  - `testUpdateAccountWithValidData`
+  - `testThrowsExceptionWhenEmailInvalid`
+- ❌ Avoid arbitrary suffixes
+
+## Variable Naming
+
+### General Variable Rules
+- Use camelCase
+- Use meaningful plural/singular forms
+
+### Collection Naming
+✅ Correct Examples:
+- `List<Account> accounts`
+- `Account primaryAccount`
+- `List<Contact> activeContacts`
+
+❌ Incorrect Examples:
+- `List<Account> account`
+- `Account accounts`
+- `List<Contact> contact`
+
+### Boolean Naming
+Use these prefixes:
+- **is**: For state
+  - Examples: `isValid`, `isActive`
+- **has**: For possession
+  - Examples: `hasPermission`, `hasChildren`
+- **should**: For conditions
+  - Examples: `shouldProcess`, `shouldUpdate`
+
+### Constants
+- Use UPPER_SNAKE_CASE
+- Example: `MAX_ATTEMPTS`
 
 ## Validation Rules
 - Use all-caps snake-case for Validation Rule names (e.g., `REQUIRE_CONTACT_METHOD`)
