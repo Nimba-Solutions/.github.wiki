@@ -1,5 +1,12 @@
 # Development Lifecycle Guide
 
+## Prerequisites
+
+- GitHub repository access
+- Development tools installed:
+  - [Salesforce CLI](https://developer.salesforce.com/tools/salesforcecli)
+  - [CumulusCI](https://cumulusci.readthedocs.io/en/latest/get-started.html)
+
 ## Overview
 
 ### Development Phases
@@ -23,12 +30,6 @@
    - Address feedback
    - Merge to main branch
 
-## Prerequisites
-
-- GitHub repository access
-- Development tools installed:
-  - [Salesforce CLI](https://developer.salesforce.com/tools/salesforcecli)
-  - [CumulusCI](https://cumulusci.readthedocs.io/en/latest/get-started.html)
 
 ## Detailed Process
 
