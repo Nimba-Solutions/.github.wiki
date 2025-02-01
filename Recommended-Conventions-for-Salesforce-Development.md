@@ -1,16 +1,16 @@
-## General Principles
+# General Principles
 - Regularly refer to the [Salesforce Metadata Coverage Report](https://developer.salesforce.com/docs/metadata-coverage) and:
   - Avoid leveraging metadata types which are unsupported by `Unlocked Packaging`
   - Avoid modifying Standard or Managed Metadata Types
 
-### Commit Messages
+## Commit Messages
 
 Well-crafted commit messages are essential for maintaining a clear project history and enabling effective collaboration. They serve as a permanent record of what changes were made and why, making them crucial for debugging, code reviews, and project maintenance. In more sophisticated implementations, commit messages can also be used to automate the generation of high quality release notes, trigger specific CI/CD workflows based on commit patterns, and more!
 
 > [!TIP]
 > Commit your work frequently! Small, focused commits are much easier to review, debug, and if necessary, revert. While large commits might feel more efficient, they often combine multiple logical changes, making it harder to track down issues or understand the evolution of the codebase. Don't worry about having too many commits - they can always be consolidated ("squashed") later if needed.
 
-#### Formatting
+### Formatting
 - Begin with a capital letter
 - Don't end with a period
 - Be specific but concise
@@ -166,7 +166,7 @@ Use these prefixes:
 - Use UPPER_SNAKE_CASE
 - Example: `MAX_ATTEMPTS`
 
-## Flows
+# Flows
 - Use PascalCase for flow names
 - Avoid including redundant information in the Flow Name and Label. All of the following details are natively tracked by Salesforce and are therefore considered redundant:
   - Active
