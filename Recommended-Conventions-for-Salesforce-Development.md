@@ -103,12 +103,16 @@ Below are specific conventions for various field types:
 
 ### Composable Architecture Pattern
 ```
-Account/
-├── AccountApi         # Contains @RestResource methods
-├── AccountController  # Controller layer
-├── AccountService     # Business logic layer
-├── AccountRepository  # CRUD operations
-└── Client/...         # Optional client classes in a folder
+classes/
+├── account/
+│   ├── AccountApi.cls         
+│   ├── AccountController.cls  
+│   ├── AccountService.cls     
+│   ├── AccountRepository.cls  
+│   └── client/               
+│       ├── AccountRequest.cls          # Apex-Defined Type for incoming account creation requests
+│       ├── AccountResponse.cls         # Apex-Defined Type for API responses
+│       └── AccountSearchCriteria.cls   # Apex-Defined Type for complex search parameters
 ```
 
 ## Method Naming
