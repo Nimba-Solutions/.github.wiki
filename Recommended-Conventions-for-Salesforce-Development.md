@@ -217,7 +217,7 @@ Use these prefixes:
   - Source Template
   - Template
   - Trigger
-- A single flow should be roughly analogous to a single Apex Method:
+- A single flow should be roughly analogous - in terms of its "Cognitive Complexity" - to a single Apex Method:
   - Name follows typical verb-noun conventions: (e.g., `CreateNewAccount`, `UpdateOpportunityStage`, `GetOpportunityProducts`)
   - Single-Responsibility
   - Reusable
