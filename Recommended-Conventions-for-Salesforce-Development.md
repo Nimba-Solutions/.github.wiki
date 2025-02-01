@@ -10,7 +10,7 @@ Well-crafted commit messages are essential for maintaining a clear project histo
 > [!TIP]
 > Commit your work frequently! Small, focused commits are much easier to review, debug, and if necessary, revert. While large commits might feel more efficient, they often combine multiple logical changes, making it harder to track down issues or understand the evolution of the codebase. Don't worry about having too many commits - they can always be consolidated ("squashed") later if needed.
 
-
+#### Formatting
 - Begin with a capital letter
 - Don't end with a period
 - Be specific but concise
