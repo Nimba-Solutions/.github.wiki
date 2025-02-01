@@ -237,22 +237,3 @@ git pull
 git branch -d feature/123-account-validation
 cci org scratch delete dev
 ```
-
-## Best Practices
-
-### Version Control
-- Sync with main before branching
-- One feature per branch
-- Write clear commit messages
-- Keep commits focused
-
-### Communication
-- Update issue comments regularly
-- Flag blockers early
-- Document important decisions
-
-### Quality
-- Test thoroughly
-- Follow coding standards
-- Monitor CI/CD pipelines
-- Write clear documentation
