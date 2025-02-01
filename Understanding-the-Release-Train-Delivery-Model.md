@@ -1,6 +1,8 @@
 ## Introduction
 
 The Release Train Delivery Model is a strategic approach to software development and deployment that prioritizes consistency, quality, and value delivery. This document outlines the key aspects of this model and its benefits to both the development team and customers.
+![image](https://github.com/user-attachments/assets/62ceb9d0-b6fc-475a-801b-f34a40b849d9)
+> Image credit [CumulusCI Documentation](https://cumulusci.readthedocs.io/en/latest/cumulusci-flow.html)
 
 ## Why We Use a Release Train Delivery Model
 
