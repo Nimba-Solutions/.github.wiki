@@ -205,7 +205,18 @@ Use these prefixes:
 
 ## Flows
 - Use PascalCase for flow names
-- Do not include redundant information in the Flow Name and Label
+- Avoid including redundant information in the Flow Name and Label. All of the following details are natively tracked by Salesforce and are therefore considered redundant:
+  - Active
+  - Api Version
+  - Environments
+  - Flow Namespace
+  - Created By
+  - Package Name
+  - Package State
+  - Process Type
+  - Source Template
+  - Template
+  - Trigger
 - A single flow should be roughly analogous to a single Apex Method:
   - Name follows typical verb-noun conventions: (e.g., `CreateNewAccount`, `UpdateOpportunityStage`, `GetOpportunityProducts`)
   - Single-Responsibility
