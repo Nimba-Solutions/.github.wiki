@@ -1,20 +1,41 @@
-# Prerequisites
+# Development Lifecycle Guide
+
+## Status Flow Overview
+```mermaid
+graph LR
+    A[Backlog] --> B[Drafting]
+    B --> C[Refinement]
+    C --> D[Ready for Dev]
+    D --> E[In Progress]
+    E --> F[Ready for Review]
+    F --> G[In Review]
+    G --> H[Ready for QA]
+    H --> I[In QA]
+    I --> J[Ready to Deploy]
+    J --> K[Done]
+    I -.-> E[Back to In Progress]
+    G -.-> E[Back to In Progress]
+```
+
+## Prerequisites
 - GitHub repository access
 - Development tools installed:
   - [Salesforce CLI](https://developer.salesforce.com/tools/salesforcecli)
   - [CumulusCI](https://cumulusci.readthedocs.io/en/latest/get-started.html)
 
-# Development Process
+## Development Process
 
-## 1. Draft the Requirement
-Start by creating a clear, detailed requirement document. Update the issue status to "In Progress".
+### 1. Draft the Requirement
+**Status**: Backlog → Drafting → Refinement
+
+Work with stakeholders to create a clear, detailed requirement document. Requirements must be approved by product owner before proceeding.
 
 Example requirement:
 ```markdown
-# Account Validation Enhancement
+## Account Validation Enhancement
 **Business Need**: Prevent duplicate accounts based on name and billing postal code.
 
-## Functional Requirements
+### Functional Requirements
 1. Before an Account is created/updated, check for existing accounts with:
    - Same Account Name (case-insensitive)
    - Same BillingPostalCode
@@ -24,40 +45,104 @@ Example requirement:
    - Display error: "Possible duplicate account found: [Account Name]"
    - Provide link to potential duplicate
 
-## Technical Specifications
+3. Admin Override:
+   - Users with permission can bypass duplicate check
+   - System logs override actions
+
+### Technical Specifications
 - Create new Apex trigger on Account (before insert, before update)
 - Build SOQL query optimized for large orgs
 - Add custom setting for admin override
 - Maximum query: 50,000 rows
 - Response time: < 1 second
+
+### Out of Scope
+- Fuzzy name matching
+- Historical duplicate cleanup
+- Batch duplicate detection
 ```
 
-## 2. Complete the User Acceptance Test Scripts
-Write comprehensive test scripts before development begins. These serve as both validation criteria and clear requirements.
+### 2. Complete the User Acceptance Test Scripts
+**Status**: Refinement → Ready for Dev
 
-Example test script:
+Write detailed test scripts that will serve as the acceptance criteria for the feature. These must be reviewed and approved by QA team and product owner.
+
+Example test scripts:
 ```markdown
-# Test Scenario 1: Create Duplicate Account
-1. Prerequisites:
-   - Existing account: "Acme Corp" with postal code "12345"
-   
-2. Steps:
-   a. Navigate to Account tab
-   b. Click "New"
-   c. Enter:
-      - Account Name: "ACME CORP"
-      - Billing Postal Code: "12345"
-   d. Click "Save"
-   
-3. Expected Result:
-   - Save blocked
-   - Error message: "Possible duplicate account found: Acme Corp"
-   - Link to existing account displayed
+## Account Validation Test Scripts
+
+### Test Case 1: Prevent Duplicate Account Creation
+**Prerequisites**:
+- Existing account: "Acme Corp" with postal code "12345"
+- Regular user without override permission
+
+**Steps**:
+1. Navigate to Account tab
+2. Click "New"
+3. Enter:
+   - Account Name: "ACME CORP"
+   - Billing Postal Code: "12345"
+4. Click "Save"
+
+**Expected**:
+- Save operation blocked
+- Error shows: "Possible duplicate account found: Acme Corp"
+- Error includes link to existing account
+- Clicking link navigates to existing account
+
+### Test Case 2: Admin Override
+**Prerequisites**:
+- Existing account: "Acme Corp" with postal code "12345"
+- User has admin override permission
+
+**Steps**:
+1. Navigate to Account tab
+2. Click "New"
+3. Enter:
+   - Account Name: "ACME CORP"
+   - Billing Postal Code: "12345"
+4. Click "Save"
+
+**Expected**:
+- Save operation succeeds
+- New account created
+- System log shows override action with user details
+
+### Test Case 3: Case Sensitivity Check
+**Prerequisites**:
+- Existing account: "ACME CORP" with postal code "12345"
+
+**Steps**:
+1. Navigate to Account tab
+2. Click "New"
+3. Enter:
+   - Account Name: "acme corp"
+   - Billing Postal Code: "12345"
+4. Click "Save"
+
+**Expected**:
+- Save operation blocked
+- Error shows: "Possible duplicate account found: ACME CORP"
+- Error includes link to existing account
 ```
 
-## 3. Set Up Development Environment
+### 3. Set Up Development Environment
+**Status**: Ready for Dev
 
-First, create your feature branch:
+#### Environment Management
+1. Clean up existing environments:
+```bash
+# List existing orgs
+cci org list
+
+# Delete old feature orgs if they exist
+cci org scratch delete feature_123_old
+
+# Check scratch org limits
+sfdx force:limits:api:display
+```
+
+2. Create feature branch:
 ```bash
 # Get latest main branch
 git checkout main
@@ -65,9 +150,13 @@ git pull
 
 # Create feature branch
 git checkout -b feature/123-account-validation
+
+# If dependent on another PR
+git checkout feature/122-prerequisite-feature
+git checkout -b feature/123-account-validation
 ```
 
-Then create your development org:
+3. Create development org:
 ```bash
 # Create and setup dev org
 cci flow run dev_org --org dev
@@ -80,9 +169,15 @@ cci org browser dev
 ```
 
 > [!IMPORTANT]  
-> Running `dev_org` flow with an existing Dev Org will not create a new one. This can be convenient but may cause conflicts if used across multiple feature branches.
+> - One org per feature branch
+> - Delete old orgs before creating new ones
+> - Document any org configuration steps
 
-## 4. Implement Changes
+### 4. Implement Changes
+**Status**: Ready for Dev → In Progress
+
+First, update the issue status to "In Progress" as you begin development work.
+
 Make your changes in the development org, following established patterns and best practices.
 
 Example implementation:
@@ -121,7 +216,23 @@ Development checklist:
 - Test functionality locally
 - Check for side effects
 
-## 5. Source Control
+### 5. Source Control
+**Status**: In Progress
+
+#### Handling Dependencies
+If your feature depends on unreleased changes:
+```bash
+# First, ensure dependent feature is up to date
+git checkout feature/122-prerequisite-feature
+git pull origin feature/122-prerequisite-feature
+
+# Rebase your feature branch
+git checkout feature/123-account-validation
+git rebase feature/122-prerequisite-feature
+
+# Force push if already pushed
+git push --force-with-lease
+```
 
 Retrieve and commit your changes:
 ```bash
@@ -142,13 +253,20 @@ git commit -m "Add account duplicate validation"
 git push -u origin feature/123-account-validation
 ```
 
-## 6. Submit Pull Request
+### 6. Submit Pull Request
+**Status**: In Progress → Ready for Review → In Review
 
-Create a detailed pull request:
+Create a detailed pull request and handle the review process:
+
+1. Initial submission:
 ```markdown
 ## Account Validation Enhancement
 
 This PR implements duplicate account prevention based on name and postal code.
+
+### Dependencies
+- Requires #122 to be merged first
+- Update this PR's base branch to main after #122 is merged
 
 ### Changes
 - New AccountDuplicateValidator class
@@ -167,41 +285,94 @@ Fixes: #123
 UAT Script: #124
 ```
 
-## 7. Testing Process
+2. Handling Review Feedback:
+```markdown
+## Review Response - Round 1
 
-Create and set up QA org:
+### Feedback Addressed
+1. Fixed SOQL optimization (commit a1b2c3d)
+2. Added error logging (commit e4f5g6h)
+3. Updated test coverage (commit i7j8k9l)
+
+### Outstanding Questions
+1. @reviewer Should we add batch processing?
+2. @architect Confirm query optimization approach
+```
+
+### 7. Testing Process
+**Status**: In Review → Ready for QA → In QA
+
+#### Test Environment Setup
+1. Create isolated QA org:
 ```bash
 # Create QA org
 cci flow run qa_org --org qa
 
 # Load test data
 cci task run load_custom_data --org qa
+```
 
-# Deploy feature branch
+2. Verify test data:
+```bash
+# Run data verification
+cci task run verify_test_data --org qa
+```
+
+#### Execute Test Cases
+1. Follow UAT scripts systematically:
+```markdown
+## Test Execution Log
+
+### Test Case 1: Prevent Duplicate Account Creation
+**Date**: 2024-01-20
+**Tester**: Mike Johnson
+**Result**: PASS
+**Notes**: 
+- Verified with 100, 1000, 10000 record volumes
+- Checked error message formatting
+- Validated link functionality
+
+### Test Case 2: Admin Override
+**Date**: 2024-01-20
+**Result**: FAIL
+**Notes**:
+- Permission set assignment not working
+- Created BUG-457 for tracking
+```
+
+#### Performance Testing
+```markdown
+### Load Testing Results
+| Operation          | 10k Records | 50k Records | 100k Records |
+|-------------------|-------------|-------------|--------------|
+| Duplicate Check   | 0.3s        | 0.8s        | 1.2s         |
+| Admin Override    | 0.2s        | 0.5s        | 0.9s         |
+
+### Bulk Testing
+- Tested with 200 records in single transaction
+- Verified governor limits
+- Checked heap size usage
+```
+
+#### Common Issues & Resolutions
+1. **Failed Deployments**
+```bash
+# Check deployment status
+cci task run list_dependencies --org qa
+
+# Retry deployment
 cci flow run deploy_feature --org qa
 ```
 
-Example test results:
-```markdown
-## Test Results: Account Validation
-
-### Functional Testing
-✅ Basic duplicate detection
-✅ Case insensitive matching
-✅ Postal code validation
-✅ Admin override functionality
-
-### Performance Testing
-- 10k accounts: 0.3s response
-- 50k accounts: 0.8s response
-- 100k accounts: 1.2s response
-
-### Issues Found
-1. Error message missing link (BUG-456)
-2. Performance degradation above 200k records
+2. **Data Issues**
+```bash
+# Reset test data
+cci task run delete_test_data --org qa
+cci task run load_test_data --org qa
 ```
 
-## 8. Final Review & Merge
+### 8. Final Review & Merge
+**Status**: In QA → Ready to Deploy → Done
 
 Pre-merge checklist:
 ```markdown
@@ -235,3 +406,62 @@ git pull
 git branch -d feature/123-account-validation
 cci org scratch delete dev
 ```
+
+#### Deployment Verification
+```bash
+# Validate deployment
+cci flow run deploy_feature --org qa --validate-only
+
+# Check test coverage
+cci task run run_tests --org qa
+
+# Verify customization impacts
+cci task run list_changes --org qa
+```
+
+#### Post-Deployment Cleanup
+1. Clean up environments:
+```bash
+# Delete feature org
+cci org scratch delete dev
+
+# Delete QA org
+cci org scratch delete qa
+
+# Clean up local branches
+git checkout main
+git pull
+git branch -d feature/123-account-validation
+git remote prune origin
+```
+
+2. Update related items:
+   - Close associated issues
+   - Update documentation
+   - Notify stakeholders
+
+## Best Practices
+
+### Environment Management
+- One org per feature branch
+- Clean up orgs after use
+- Document org configuration
+- Maintain test data consistency
+
+### Dependency Management
+- Document PR dependencies
+- Update dependent PRs
+- Coordinate merges
+- Handle conflicts early
+
+### Testing Strategy
+- Follow UAT scripts exactly
+- Document test data requirements
+- Include performance testing
+- Test error scenarios
+
+### Review Process
+- Respond to all comments
+- Document feedback resolution
+- Update tests for edge cases
+- Maintain PR description
