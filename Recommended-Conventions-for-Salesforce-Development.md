@@ -3,7 +3,13 @@
   - Avoid leveraging metadata types which are unsupported by `Unlocked Packaging`
   - Avoid modifying Standard or Managed Metadata Types
 
-### Commit Message Formatting
+### Commit Messages
+
+Well-crafted commit messages are essential for maintaining a clear project history and enabling effective collaboration. They serve as a permanent record of what changes were made and why, making them crucial for debugging, code reviews, and project maintenance. In more sophisticated implementations, commit messages can also be used to automate the generation of high quality release notes, trigger specific CI/CD workflows based on commit patterns, and more!
+
+> [!TIP]
+> Commit your work frequently! 1,000 small commits is preferrable to 10 huge commits. They can always be "squashed" later!!!
+
 - Begin with a capital letter
 - Don't end with a period
 - Be specific but concise
@@ -30,8 +36,6 @@
     - refactor: for code restructuring
     - test: for adding/modifying tests
     - chore: for maintenance tasks
-> [!TIP]
-> Commit your work frequently! 1,000 small commits is preferrable to 10 huge commits. They can always be "squashed" later!!!
 
 ***
 
