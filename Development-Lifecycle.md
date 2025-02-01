@@ -1,22 +1,20 @@
-# Development Lifecycle Guide
-
-## Prerequisites
+# Prerequisites
 - GitHub repository access
 - Development tools installed:
   - [Salesforce CLI](https://developer.salesforce.com/tools/salesforcecli)
   - [CumulusCI](https://cumulusci.readthedocs.io/en/latest/get-started.html)
 
-## Development Process
+# Development Process
 
-### 1. Draft the Requirement
+## 1. Draft the Requirement
 Start by creating a clear, detailed requirement document. Update the issue status to "In Progress".
 
 Example requirement:
 ```markdown
-## Account Validation Enhancement
+# Account Validation Enhancement
 **Business Need**: Prevent duplicate accounts based on name and billing postal code.
 
-### Functional Requirements
+## Functional Requirements
 1. Before an Account is created/updated, check for existing accounts with:
    - Same Account Name (case-insensitive)
    - Same BillingPostalCode
@@ -26,7 +24,7 @@ Example requirement:
    - Display error: "Possible duplicate account found: [Account Name]"
    - Provide link to potential duplicate
 
-### Technical Specifications
+## Technical Specifications
 - Create new Apex trigger on Account (before insert, before update)
 - Build SOQL query optimized for large orgs
 - Add custom setting for admin override
@@ -34,12 +32,12 @@ Example requirement:
 - Response time: < 1 second
 ```
 
-### 2. Complete the User Acceptance Test Scripts
+## 2. Complete the User Acceptance Test Scripts
 Write comprehensive test scripts before development begins. These serve as both validation criteria and clear requirements.
 
 Example test script:
 ```markdown
-## Test Scenario 1: Create Duplicate Account
+# Test Scenario 1: Create Duplicate Account
 1. Prerequisites:
    - Existing account: "Acme Corp" with postal code "12345"
    
@@ -57,7 +55,7 @@ Example test script:
    - Link to existing account displayed
 ```
 
-### 3. Set Up Development Environment
+## 3. Set Up Development Environment
 
 First, create your feature branch:
 ```bash
@@ -84,7 +82,7 @@ cci org browser dev
 > [!IMPORTANT]  
 > Running `dev_org` flow with an existing Dev Org will not create a new one. This can be convenient but may cause conflicts if used across multiple feature branches.
 
-### 4. Implement Changes
+## 4. Implement Changes
 Make your changes in the development org, following established patterns and best practices.
 
 Example implementation:
@@ -123,7 +121,7 @@ Development checklist:
 - Test functionality locally
 - Check for side effects
 
-### 5. Source Control
+## 5. Source Control
 
 Retrieve and commit your changes:
 ```bash
@@ -144,7 +142,7 @@ git commit -m "Add account duplicate validation"
 git push -u origin feature/123-account-validation
 ```
 
-### 6. Submit Pull Request
+## 6. Submit Pull Request
 
 Create a detailed pull request:
 ```markdown
@@ -169,7 +167,7 @@ Fixes: #123
 UAT Script: #124
 ```
 
-### 7. Testing Process
+## 7. Testing Process
 
 Create and set up QA org:
 ```bash
@@ -203,7 +201,7 @@ Example test results:
 2. Performance degradation above 200k records
 ```
 
-### 8. Final Review & Merge
+## 8. Final Review & Merge
 
 Pre-merge checklist:
 ```markdown
