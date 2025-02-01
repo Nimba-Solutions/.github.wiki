@@ -194,7 +194,7 @@ Use these prefixes:
   - Collection variables: suffix with `_Collection`
   - Loop variables: suffix with `_Current`
 
-## Validation Rules
+# Validation Rules
 - Use all-caps snake-case for Validation Rule names (e.g., `REQUIRE_CONTACT_METHOD`)
 - Start with a verb describing the restriction:
   - `PREVENT_DUPLICATE_NAME`
@@ -205,7 +205,7 @@ Use these prefixes:
   - Include specific resolution steps
   - Example: "Please provide at least one contact method (Email or Phone)"
 
-## Reports & Dashboards
+# Reports & Dashboards
 - Use underscore (_) instead of spaces in report and dashboard names
 - Start with the primary object name (e.g., "Opportunity_Pipeline_Summary")
 - Use consistent folder structure:
@@ -214,11 +214,11 @@ Use these prefixes:
 - For time-based reports, include date:
   - Format: `Report_Name_YYYY_MM`
 
-## User Interface
+# User Interface
 - Use verb phrases for button and link names
 - For custom labels, use all-caps snake-case `OBJECT_ACTION_PURPOSE` (e.g., `ACCOUNT_CREATE_ERROR`, `ACCOUNT_CREATE_SUCCESS`, `USER_SIGNIN_WELCOME`)
 
-## Lightning Web Components (LWC)
+# Lightning Web Components (LWC)
 - Use kebab-case for component names (e.g., "my-component")
 - Use camelCase for properties and methods
 - Suffix service components with "Service" (e.g., "dataService")
@@ -231,30 +231,30 @@ Use these prefixes:
 - Private methods/properties should start with underscore
 - Event handler methods should end with `Handler` (e.g., `clickHandler`)
 
-## Page Layouts
+# Page Layouts
 - Use PascalCase for page layout names
 - Avoid modifying Standard Page Layouts
 - Include the object name and any specific use case (e.g., `AccountSalesLayout`, `ContactSupportLayout`)
 
-## Flexipages
+# Flexipages
 - Use PascalCase for Flexipage names
 - Avoid modifying Standard Flexipages
 - Include the purpose or app name (e.g., `AccountDetailPage`, `SalesConsoleHomePage`)
 
-## Custom Settings
+# Custom Settings
 - Avoid using these altogether. They are not CICD-friendly.
 - Instead, rely on Custom Metadata Types and/or Custom Permissions where applicable
 
-## Custom Metadata Types
+# Custom Metadata Types
 - Use PascalCase for custom metadata type names
 - Suffix with `Setting` or `Config` (e.g., `EmailServiceSetting`, `IntegrationConfig`)
 
-## Custom Permissions
+# Custom Permissions
 - Use PascalCase for custom permission names
 - Create one `Custom Permission` per Persona-based custom permissions (e.g. `isCallCenterUser`, `isFieldServiceManager`)
   - Add these^ custom permissions to a permissionSet & permissionSetGroup of the same name (e.g. `CallCenterUser`, `FieldServiceManager`)
   - In addition to sanitizing your permission schema, this also gives you some pretty incredible super powers...
-#### Checking perms in Apex
+## Checking perms in Apex
 ```apex
 public void updateServiceCase(Case record) {
     // Check if user has field service permissions
