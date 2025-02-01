@@ -1,92 +1,160 @@
+# Development Lifecycle Guide
+
+## Overview
+
+### Development Phases
+1. Requirements & Planning
+   - Draft requirements
+   - Complete UAT scripts
+   - Assign developer
+
+2. Development
+   - Create development org
+   - Implement changes
+   - Retrieve and commit changes
+
+3. Testing
+   - Create test org
+   - Execute test cases
+   - Document results
+
+4. Review & Merge
+   - Submit for review
+   - Address feedback
+   - Merge to main branch
+
 ## Prerequisites
-- Access to GitHub repository
-- [Salesforce CLI & CumulusCI installed and configured](https://cumulusci.readthedocs.io/en/latest/get-started.html)
 
-## Process
+- GitHub repository access
+- Development tools installed:
+  - [Salesforce CLI](https://developer.salesforce.com/tools/salesforcecli)
+  - [CumulusCI](https://cumulusci.readthedocs.io/en/latest/get-started.html)
 
-### 1. Starting Work
-1. Update your Issue Status to "In Progress"
-2. Create a feature branch:
+## Detailed Process
 
+### 1. Project Setup
+
+#### Update Status
+- Change issue status to "In Progress"
+
+#### Create Feature Branch
 ```bash
-# Ensure you have the latest content from github
+# Get latest main branch
 git checkout main
 git pull
 
-# Create a new branch
+# Create feature branch
 git checkout -b feature/123-description
 ```
 
-### 2. Setting Up Development Environment
+### 2. Development Environment
 
-1. Create a new scratch org and deploy the project:
-
+#### Create Scratch Org
 ```bash
 cci flow run dev_org --org dev
 ```
+
 > [!IMPORTANT]  
-> If a Dev Org _already exists_ before running the dev_org flow, it will _not_ create a new one. This can be incredibly convenient, but be aware this may produce unexpected conflicts if the same Dev Org is used across multiple feature branches
+> Running `dev_org` flow with an existing Dev Org will not create a new one. This can be convenient but may cause conflicts if used across multiple feature branches.
 
-### 2. Development
-1. Log into your scratch org:
-
+#### Access Org
 ```bash
 cci org browser dev
 ```
 
-2. Make your changes in the Salesforce UI or IDE
-3. Test your changes thoroughly
+### 3. Development Process
 
-### 4. Source Control
-1. Retrieve changes from org:
+1. **Make Changes**
+   - Use Salesforce UI or IDE
+   - Follow coding standards
+   - Write/update tests
 
-```bash
-cci task run retrieve_changes --org dev
-```
+2. **Local Testing**
+   - Run all tests
+   - Verify functionality
+   - Check for side effects
 
-2. Review changes in VS Code
+3. **Retrieve Changes**
+   ```bash
+   cci task run retrieve_changes --org dev
+   ```
 
-3. Commit the stuff you want to keep, and push to github:
+4. **Version Control**
+   ```bash
+   # Review changes in VS Code first
+   git commit -m "Add new validation rules"
+   git push -u origin feature/ADO-123-description
+   ```
 
-```bash
-git commit -m "Add new validation rules"
-git push -u origin feature/ADO-123-description
-```
+### 4. Code Review Process
 
-### 5. Pull Request & CI
-1. Create Pull Request in GitHub
-2. Monitor feature-test pipeline in GitHub Actions
-3. Address any test failures or code review feedback
+1. **Submit Pull Request**
+   - Create PR in GitHub
+   - Link related issues
+   - Add description of changes
 
-### 6. QA Process
-1. Once pipeline passes, update issue status to "QA Ready"
-2. QA will test in dedicated QA org
-3. If issues found:
-   - Status returns to "In Progress"
-   - Make necessary fixes
-   - Repeat steps 3-5
+2. **CI/CD Pipeline**
+   - Monitor GitHub Actions
+   - Fix any test failures
+   - Address code review feedback
 
-### 7. Final Approval
+### 5. Quality Assurance
+
+1. **QA Handoff**
+   - Update status to "QA Ready"
+   - Provide testing notes
+   - Link to test cases
+
+2. **QA Process**
+   - QA tests in dedicated org
+   - Document any issues
+   - If issues found:
+     1. Return to "In Progress"
+     2. Fix issues
+     3. Repeat review process
+
+### 6. Final Steps
+
+#### Approval Process
 1. Obtain required PR approvals
-2. Ensure all tests pass
-3. QA approval4. Update ADO status to "Ready for Merge"
+2. Verify all tests pass
+3. Get QA sign-off
+4. Update status to "Ready for Merge"
 
-### 8. Merge
-1. Squash and merge PR in GitHub
-2. Delete feature branch
-3. Update ADO status to "Done"
-4. Clean up local environment:
+#### Merge & Cleanup
+1. **GitHub**
+   ```bash
+   # Squash and merge PR
+   # Delete feature branch
+   ```
 
-```bash
-git checkout main
-git pull
-git branch -d feature/ADO-123-description
-cci org scratch delete dev
-```
+2. **Local Cleanup**
+   ```bash
+   git checkout main
+   git pull
+   git branch -d feature/ADO-123-description
+   cci org scratch delete dev
+   ```
 
-## Tips
-- Always sync with main before creating feature branch
-- One feature branch per work item
-- Keep commits atomic and well-described
-- Monitor CI/CD pipelines closely
-- Regular communication in ADO work item comments
+3. **Update Status**
+   - Mark issue as "Done"
+   - Add completion notes
+
+## Best Practices
+
+### Version Control
+- Sync with main before branching
+- One feature per branch
+- Write clear commit messages
+- Keep commits focused
+
+### Communication
+- Update issue comments regularly
+- Flag blockers early
+- Document important decisions
+
+### Quality
+- Test thoroughly
+- Follow coding standards
+- Monitor CI/CD pipelines
+- Write clear documentation
