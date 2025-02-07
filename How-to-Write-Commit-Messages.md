@@ -11,10 +11,10 @@ Well-crafted commit messages are essential for maintaining a clear project histo
 - Be specific but concise
 - Use the "imperative mood" ("Add", "Fix", "Change") rather than past tense ("Added", "Fixed", "Changed")... 
   - One helpful strategy is to try to more or less finish the statement `This commit will  <your message>`, e.g.:
-    - `Improve validation in the Account Service flow`
-    - `Introduce some personalization options to our Vendor Partner Portal`
-    - `Increase test coverage`
-    - `Add CustomJunctionObject__c for more robust reporting`
+    - _This commit will..._ `Improve validation in the Account Service flow`
+    - _This commit will..._ `Introduce some personalization options to our Vendor Partner Portal`
+    - _This commit will..._ `Increase test coverage`
+    - _This commit will..._ `Add CustomJunctionObject__c for more robust reporting`
 - A commit message should typically be fewer than 70 chars
   - Longer commit messages are permissible if they use multiple lines, e.g.: 
     ```md
