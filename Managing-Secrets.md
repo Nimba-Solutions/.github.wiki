@@ -1,8 +1,11 @@
 GitHub securely authenticates to Salesforce using OAuth tokens. 
 
-These are typically stored under `Repository Settings > Secrets` as:
-- `DEV_HUB_AUTH_URL`  - enables the creation of scratch orgs during cicd execution
-- `BETA_ORG_AUTH_URL` - enables delivery to a sandbox org (usually your full-copy UAT environment)
+These are typically stored under `Org Settings > Secrets` (recommended) or `Repository Settings > Secrets`. 
+
+Nimba commonly uses the following naming-conventions for our secrets:
+- `DEV_HUB_AUTH_URL`  - enables the creation of scratch orgs during cicd operations
+- `FEATURE_ORG_AUTH_URL`  - enables delivery to a persistent sandbox for cicd operations
+- `BETA_ORG_AUTH_URL` - enables delivery to a sandbox org (usually a full-copy UAT environment)
 - `PROD_ORG_AUTH_URL` - enables delivery to a production org
 
 Should you ever need to update stored OAuth tokens or create additional secrets, you will need to generate an `sfdxAuthUrl` using the Salesforce/CLI.
