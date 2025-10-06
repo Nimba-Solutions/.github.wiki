@@ -6,7 +6,7 @@ The following secrets are critical for successful testing and delivery of a Sale
 | Secret Name | Alternative Name | Purpose |
 |-------------|------------------|---------|
 | `DEV_HUB_AUTH_URL` | `sfdxAuthUrl` | Enables the creation of scratch orgs during CI/CD operations |
-| `CUMULUSCI_TOKEN` | `GitHub PAT` (with `repo` access) | Enables execution of remote GitHub actions (e.g. [nimba-actions/standard-workflows](https://github.com/nimba-actions/standard-workflows/tree/main/.github/workflows)) |
+| `CUMULUSCI_TOKEN` | `GitHub PAT` | Enables execution of remote GitHub actions (e.g. [nimba-actions/standard-workflows](https://github.com/nimba-actions/standard-workflows/tree/main/.github/workflows)) |
 
 
 
