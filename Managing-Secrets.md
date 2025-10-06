@@ -2,12 +2,17 @@ GitHub securely authenticates to Salesforce using OAuth tokens.
 
 These are typically stored under `Org Settings > Secrets` (recommended) or `Repository Settings > Secrets`. 
 
-Nimba commonly uses the following naming-conventions for our secrets:
-- `DEV_HUB_AUTH_URL`  - enables the creation of scratch orgs during cicd operations
+The following secrets are critical for successful testing and delivery of a Salesforce package:
+| Secret Name | Alternative Name | Purpose |
+|-------------|------------------|---------|
+| `DEV_HUB_AUTH_URL` | `sfdxAuthUrl` | Enables the creation of scratch orgs during CI/CD operations |
+| `CUMULUSCI_TOKEN` | `GitHub PAT` (with `repo` access) | Enables execution of remote GitHub actions (e.g. [nimba-actions/standard-workflows](https://github.com/nimba-actions/standard-workflows/tree/main/.github/workflows)) |
+
+
 
 Should you ever need to update stored OAuth tokens or create additional secrets, you will need to generate an `sfdxAuthUrl` using the Salesforce/CLI.
 
-### Steps to Obtain `sfdxAuthUrl`
+### Steps to Obtain `DEV_HUB_AUTH_URL`
 
 1. **Authenticate to Salesforce:**
    - Open your terminal or command prompt.
