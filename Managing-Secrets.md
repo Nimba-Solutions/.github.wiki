@@ -1,6 +1,6 @@
 GitHub securely authenticates to Salesforce using OAuth tokens. 
 
-These are typically stored under `Org Settings > Secrets` (recommended) or `Repository Settings > Secrets`. 
+These are typically stored under `Org Settings > Secrets` or `Repository Settings > Secrets`. 
 
 The following secrets are critical for successful testing and delivery of a Salesforce package:
 | Secret Name | Alternative Name | Purpose |
