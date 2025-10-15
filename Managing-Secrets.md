@@ -1,6 +1,6 @@
 GitHub securely authenticates to Salesforce using OAuth tokens. 
 
-These are typically stored under `Org Settings > Secrets` or `Repository Settings > Secrets`. 
+These are typically stored in GitHub under `Org Settings > Secrets` or `Repository Settings > Secrets`. 
 
 The following secrets are critical for successful testing and delivery of a Salesforce package:
 | Secret Name | Alternative Name | Purpose |
@@ -12,20 +12,27 @@ The following secrets are critical for successful testing and delivery of a Sale
 
 Should you ever need to update stored OAuth tokens or create additional secrets, you will need to generate an `sfdxAuthUrl` using the Salesforce/CLI.
 
-### Steps to Obtain `DEV_HUB_AUTH_URL`
+### Obtain an `DEV_HUB_AUTH_URL`
 
-1. **Authenticate to Salesforce:**
+> [!IMPORTANT]
+> **You must complete the following prerequisites before proceeding**
+> 1. [Select an Enable a DevHub](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_setup_enable_devhub.htm)
+> 2. [Install the latest version of Salesforce/CLI](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_install_cli.htm)
+
+1. **Authenticate to Salesforce using `salesforce/cli`:**
    - Open your terminal or command prompt.
    - Use the Salesforce CLI to log in to your Salesforce org by running the following command:
      ```bash
-     sf org login web --alias <your-org-alias> # replace `<your-org-alias>` with any value you desire eg "MyDevhub".
+     # replace `<your-org-alias>` with any value you desire eg "MyDevhub"...
+     sf org login web --alias <your-org-alias>
      ```
    - This command will open a browser window where you can log in to Salesforce. After logging in, your org will be authenticated with the Salesforce CLI.
 
 2. **Generate the Auth URL:**
    - After logging in, generate the `sfdxAuthUrl` by running:
      ```bash
-     sf org display -o <your-org-alias> --verbose # replace `<your-org-alias>` with the same alias you used in the previous step.
+     # replace `<your-org-alias>` with the same alias you used in the previous step...
+     sf org display -o <your-org-alias> --verbose 
      ```
    - The command will display the details of the authenticated org, including the `sfdxAuthUrl`.
 
