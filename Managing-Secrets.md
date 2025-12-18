@@ -16,7 +16,7 @@ Should you ever need to update stored OAuth tokens or create additional secrets,
 
 > [!IMPORTANT]
 > **You must complete the following prerequisites before proceeding**
-> 1. [Select an Enable a DevHub](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_setup_enable_devhub.htm)
+> 1. [Enable Dev Hub and Second-Generation Managed Packaging](https://developer.salesforce.com/docs/atlas.en-us.pkg2_dev.meta/pkg2_dev/sfdx_pkg_enable_devhub.htm)
 > 2. [Install the latest version of Salesforce/CLI](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_install_cli.htm)
 
 1. **Authenticate to Salesforce using `salesforce/cli`:**
@@ -27,6 +27,8 @@ Should you ever need to update stored OAuth tokens or create additional secrets,
      sf org login web --alias <your-org-alias>
      ```
    - This command will open a browser window where you can log in to Salesforce. After logging in, your org will be authenticated with the Salesforce CLI.
+
+> 2. [Install the latest version of Salesforce/CLI](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_install_cli.htm)
 
 2. **Generate the Auth URL:**
    - After logging in, generate the `sfdxAuthUrl` by running:
