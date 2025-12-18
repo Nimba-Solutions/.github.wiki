@@ -34,7 +34,7 @@ Should you ever need to update stored OAuth tokens or create additional secrets,
    - After logging in, generate the `sfdxAuthUrl` by running:
      ```bash
      # replace `<your-org-alias>` with the same alias you used in the previous step...
-     sf org display -o <your-org-alias> --verbose 
+     sf org display -o <your-org-alias> --verbose --json > orgInfo.json
      ```
    - The command will display the details of the authenticated org, including the `sfdxAuthUrl`.
 
