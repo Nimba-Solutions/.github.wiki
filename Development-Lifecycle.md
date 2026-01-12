@@ -165,7 +165,7 @@ sequenceDiagram
 With a production release ready, teams can push packages out to their target orgs. CumulusCI handles the installation and runs any post-install configuration needed to get the org ready for users.
 
 > [!TIP]
-> Delivery operations can be further streamlined through tools like [MetaDeploy](https://metadeploy.readthedocs.io/en/latest/tutorial.html)
+> Delivery operations can be further streamlined by using tools like [MetaDeploy](https://metadeploy.readthedocs.io/en/latest/tutorial.html).
 
 ```mermaid
 sequenceDiagram
