@@ -1,5 +1,3 @@
-# CumulusCI Development Lifecycle
-
 This document illustrates the typical development lifecycle when using CumulusCI for Salesforce development.
 
 ## Contents
