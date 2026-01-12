@@ -12,7 +12,7 @@ This document illustrates the typical development lifecycle when using CumulusCI
 
 ## 1. Feature Development
 
-Scratch org creation, the develop-retrieve-commit loop, and cleanup.
+Developers work in disposable scratch orgs that mirror the project's configuration. As they build features, they pull changes back to their local repository and commit to version control. When the work is done, the scratch org is deleted.
 
 ```mermaid
 sequenceDiagram
@@ -24,7 +24,7 @@ sequenceDiagram
 
     Dev->>Dev: Create feature branch
 
-    Dev->>CCI: Create dev org
+    Dev->>CCI: Request dev org
     CCI->>DevHub: Provision scratch org
     DevHub-->>Scratch: Org created
     CCI->>Scratch: Deploy & configure
@@ -46,7 +46,9 @@ sequenceDiagram
 
 ## 2. Testing & Quality Assurance
 
-Running the `ci_feature` flow with Apex tests and Robot Framework browser testing.
+Before code is merged, it needs to be validated. CumulusCI spins up a fresh scratch org, deploys the changes, and runs automated tests to catch issues early. This includes both backend Apex tests and browser-based UI tests.
+> [!NOTE] 
+> This is most commonly executed in a CI runtime such as GitHub Actions.
 
 ```mermaid
 sequenceDiagram
@@ -77,7 +79,9 @@ sequenceDiagram
 
 ## 3. Code Review & Integration
 
-Pull request workflows, automated CI checks, and merging to main.
+When a feature is ready for review, the developer opens a pull request. This triggers automated checks that validate the changes. Once the code passes review and all checks are green, it gets merged into the main branch.
+> [!TIP] 
+> If using scratch orgs, peer reviewers can generate their own environment to explore the changes hands-on by running `cci flow run qa_org`. 
 
 ```mermaid
 sequenceDiagram
@@ -118,7 +122,9 @@ sequenceDiagram
 
 ## 4. Release & Packaging
 
-Beta and production 2GP package creation and GitHub release management.
+Once features are merged and tested, it's time to package them for distribution. CumulusCI builds a beta version first, which can be installed and validated before promoting it to a production release. Releases are tracked in GitHub so teams can manage versioning and release notes in one place.
+> [!NOTE] 
+> This is most commonly executed in a CI runtime such as GitHub Actions.
 
 ```mermaid
 sequenceDiagram
@@ -156,7 +162,10 @@ sequenceDiagram
 
 ## 5. Continuous Delivery
 
-Installing packages to target orgs with post-install configuration.
+With a production release ready, teams can push packages out to their target orgs. CumulusCI handles the installation and runs any post-install configuration needed to get the org ready for users.
+
+> [!TIP]
+> Delivery operations can be further streamlined through tools like [MetaDeploy](https://metadeploy.readthedocs.io/en/latest/tutorial.html)
 
 ```mermaid
 sequenceDiagram
