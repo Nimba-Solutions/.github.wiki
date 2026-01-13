@@ -46,7 +46,7 @@ sequenceDiagram
 
 ## 2. Testing & Quality Assurance
 
-Before code is merged, it needs to be validated. CumulusCI spins up a fresh scratch org, deploys the changes, and runs automated tests to catch issues early. This includes both backend Apex tests and browser-based UI tests.
+When a feature is ready for review, the developer opens a pull request. CumulusCI offers Pull-Request-oriented flows that spins up fresh scratch orgs, deploys the changes, and runs automated tests to catch issues early. This includes both backend Apex tests and browser-based UI tests.
 > [!NOTE] 
 > This is most commonly executed in a CI runtime such as GitHub Actions.
 
@@ -79,7 +79,7 @@ sequenceDiagram
 
 ## 3. Code Review & Integration
 
-When a feature is ready for review, the developer opens a pull request. This triggers automated checks that validate the changes. Once the code passes review and all checks are green, it gets merged into the main branch.
+When a feature is complete, the developer opens a pull request. This triggers automated checks that validate the changes against the main branch. Reviewers can then examine the code, request changes, and approve the work. Once all checks pass and the review is approved, the feature branch is merged into main.
 > [!TIP] 
 > If using scratch orgs, peer reviewers can generate their own environment to explore the changes hands-on by running `cci flow run qa_org`. 
 
