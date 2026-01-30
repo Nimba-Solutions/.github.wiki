@@ -4,9 +4,9 @@
 
 ### Core Principles
 1. `./force-app` is for **custom metadata only**
-   - No third-party package components
-   - No Salesforce-generated metadata
-   - No standard metadata
+   - No third-party package components<sup><a href="#fn1">1</a></sup>
+   - No Salesforce-generated metadata<sup><a href="#fn2">2</a></sup>
+   - No standard metadata<sup><a href="#fn3">3</a></sup>
 
 2. `./force-app` contents must meet **both** criteria:
    - Intended for production deployment
@@ -54,3 +54,9 @@ For components not supported by Unlocked Packages or Metadata API:
 - Document dependencies clearly
 - Maintain a clean separation between packaged and unpackaged components
 - Regular validation against Metadata Coverage Report
+
+---
+
+<sup id="fn1">1</sup> Packaged metadata cannot be included in another package.<br>
+<sup id="fn2">2</sup> Adds unnecessary overhead and causes silent failures—let Salesforce regenerate it in the target org.<br>
+<sup id="fn3">3</sup> Salesforce periodically changes standard metadata definitions, which can break deployments.
